@@ -1,14 +1,18 @@
 package com.takemotions.bridge
 
 import android.Manifest
+import android.app.LocaleManager
+import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
+import android.os.LocaleList
 import android.os.Looper
 import android.view.View
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -68,13 +72,8 @@ class MainActivity : AppCompatActivity() {
         // English is the base language: what the app shows until the user picks Japanese
         // in the header — even on a phone set to Japanese. Set once, through Android's
         // per-app language, so from then on the choice is the user's (it also shows in
-        // Android 13+ Settings > App languages). Done here rather than in an Application
-        // class: AppCompat reaches the system setting through a live activity, and the
-        // activity is then redrawn in English at once.
-        if (!Prefs.localeInitialized(this)) {
-            Prefs.setLocaleInitialized(this)
-            setAppLanguage(DEFAULT_LANGUAGE)
-        }
+        // Android 13+ Settings > App languages).
+        if (!Prefs.localeInitialized(this)) applyDefaultLanguage(0)
         // Light only, like every TakeMotions companion; the cards are fixed light greys.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
@@ -188,6 +187,47 @@ class MainActivity : AppCompatActivity() {
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
     }
 
+    /**
+     * First launch only: switch the app to [DEFAULT_LANGUAGE].
+     *
+     * Android 13+: wait for AppCompat's one-time locale sync first. On the first launch
+     * after an install, AppCompat (autoStoreLocales, kept for Android 12 and below) starts a
+     * background "sync stored locales to the framework". It can see no app language yet and
+     * write its own empty record to the framework — after our "en", wiping it, so the app
+     * opened in the phone's language (v1.0.0 on a fresh install). The sync enables
+     * [APP_LOCALES_SYNC_MARKER] as its last step, so once that component is enabled nothing
+     * overwrites us any more. Checked every 100 ms, at most ~3 s, then set anyway.
+     */
+    private fun applyDefaultLanguage(tries: Int) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (!appCompatLocaleSyncDone() && tries < LOCALE_SYNC_MAX_TRIES) {
+                uiHandler.postDelayed({ applyDefaultLanguage(tries + 1) }, LOCALE_SYNC_POLL_MS)
+                return
+            }
+            Prefs.setLocaleInitialized(this)
+            setFrameworkLanguage(DEFAULT_LANGUAGE)
+        } else {
+            // Below Android 13 AppCompat keeps the language itself; nothing to wait for.
+            Prefs.setLocaleInitialized(this)
+            setAppLanguage(DEFAULT_LANGUAGE)
+        }
+    }
+
+    private fun appCompatLocaleSyncDone(): Boolean =
+        packageManager.getComponentEnabledSetting(
+            ComponentName(this, APP_LOCALES_SYNC_MARKER),
+        ) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+
+    /**
+     * The per-app language straight on Android 13+'s LocaleManager. Needs no live activity,
+     * so it still lands if this screen was closed while [applyDefaultLanguage] waited.
+     */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun setFrameworkLanguage(tag: String) {
+        applicationContext.getSystemService(LocaleManager::class.java)?.applicationLocales =
+            LocaleList.forLanguageTags(tag)
+    }
+
     // ---- helpers ----------------------------------------------------------------
 
     private fun ensurePostNotifPermission() {
@@ -218,5 +258,10 @@ class MainActivity : AppCompatActivity() {
         const val REFRESH_FAST_MS = 300L
         const val DIM_ALPHA = 0.4f
         const val DEFAULT_LANGUAGE = "en"
+        // AppCompat enables this (declared in the manifest, disabled) once it has synced
+        // its stored app language to the framework — see applyDefaultLanguage().
+        const val APP_LOCALES_SYNC_MARKER = "androidx.appcompat.app.AppLocalesMetadataHolderService"
+        const val LOCALE_SYNC_POLL_MS = 100L
+        const val LOCALE_SYNC_MAX_TRIES = 30
     }
 }
