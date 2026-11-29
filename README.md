@@ -42,7 +42,9 @@ those two say so and everything else works as usual.
 
 ### Moving from Media Bridge / Message Bridge / Camera Bridge
 
-You don't have to move — the single-feature bridges keep working. If you do:
+You don't have to move right away — the single-feature bridges keep working for now.
+**NowPlaying users:** NowPlaying v2.3.0 still works with Media Bridge, but from its next
+version it will support TM Bridge only — please move over. To move:
 
 1. **Turn the old bridge's switch off first.** Both apps use the same port, so only one can
    answer. While the old one holds the port, TM Bridge shows *Resting — port … is in use* and
@@ -240,7 +242,7 @@ Android 8.0 以上。字幕は Android 12 以上、カメラは Android 10 以�
 
 ### Media Bridge / Message Bridge / Camera Bridge から乗り換える場合
 
-乗り換えは必須ではありません。機能ごとの Bridge もそのまま動きます。乗り換えるときは:
+すぐに乗り換える必要はありません。機能ごとの Bridge も今は動きます。**NowPlaying をお使いの方へ:** NowPlaying v2.3.0 は Media Bridge でも動きますが、次の版からは TM Bridge のみの対応になります。早めに乗り換えてください。乗り換えるときは:
 
 1. **先に古い Bridge のスイッチをオフにします。** 同じポートを使うので、答えられるのはどちらか一方です。古い方がポートを使っている間、TM Bridge は「休み中：ポート … を別のアプリが使っています」と表示し、空いてから 5 秒ほどで自動的に引き継ぎます。
 2. TM Bridge で同じ機能をオンにします。
