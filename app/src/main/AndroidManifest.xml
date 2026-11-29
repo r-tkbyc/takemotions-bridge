@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Open localhost server sockets (127.0.0.1 only), and for Message read Gmail over
+         IMAP (imap.gmail.com:993) — the only connection that leaves the phone. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Keep serving while the screen is off / the app is in the background -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Captions: capture the playback mix (never the microphone). Android routes
+         AudioPlaybackCapture through AudioRecord, so it demands RECORD_AUDIO even
+         though no mic is ever opened; the capture is scoped to the projection token
+         the user grants per session. Android 12+ only — the rest runs without it. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+
+    <!-- Camera: the rear camera for SelfieFinder (preview frames + the photo itself).
+         The camera is opened only while a glasses app asks for it. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- Message: keep the CPU awake for the few seconds a mail check takes, so a phone
+         asleep in a pocket doesn't doze off halfway through fetching the mail a Gmail
+         notification announced. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- The one ongoing "running" notification (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Bring remembered features back after a reboot. Granted at install; reads nothing. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Ask to be exempt from battery optimization, so the bridge keeps answering while
+         the phone sleeps in a pocket. Only shows Android's own yes/no dialog. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Resolve a media app's display name (e.g. "Spotify") from its package despite
+         Android 11+ package-visibility filtering, and tell whether an old single-feature
+         bridge is installed. Restricted on Google Play; this app is sideloaded. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TakeMotionsBridge"
+        tools:targetApi="33">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- The always-on foreground service: hosts the remembered features' localhost
+             servers (Media :8766, Message :8769) and shows the single ongoing
+             notification. -->
+        <service
+            android:name=".core.BridgeService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Serves TakeMotions glasses companion apps over the loopback interface (127.0.0.1) only: the currently-playing media info and the playback commands they send back (Media), and the user's own new Gmail messages (read-only IMAP) and LINE / Discord messages read from their notifications (Message). Each feature runs only while the user has switched it on." />
+        </service>
+
+        <!-- Captions: owns the MediaProjection token, transcribes the playback mix
+             on-device and serves the caption feed on 127.0.0.1:8767. Shares the app's
+             single notification (same id) with BridgeService. -->
+        <service
+            android:name=".caption.CaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <!-- Camera: localhost server on 127.0.0.1:8768 + camera owner. Started from the
+             app's own screen (while in use), which is what lets Android hand it the
+             camera later when a glasses app asks. Shares the single notification. -->
+        <service
+            android:name=".camera.CameraService"
+            android:exported="false"
+            android:foregroundServiceType="camera" />
+
+        <!-- Restarts the remembered features after a reboot or an app update. -->
+        <receiver
+            android:name=".core.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- The one notification listener ("Notification access"), shared by Media and
+             Message. For Media it is only the handle Android requires to list media
+             sessions. For Message, Gmail is a doorbell (only which app posted is looked
+             at), and LINE / Discord text is read only while their own switch is on.
+             Other apps are ignored. Never rename: the grant is stored against this
+             component name. -->
+        <service
+            android:name=".core.NotificationAccessService"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Lets AppCompat remember the in-app language choice below Android 13
+             (Android 13+ keeps it in the system's per-app language setting). -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+    </application>
+
+</manifest>

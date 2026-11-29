@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Camera tab: switch → description (+ privacy, beta note) → status → settings, then the
+  self test from Camera Bridge. Android 10+; below that only cameraUnsupported shows.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="28dp">
+
+        <LinearLayout
+            android:id="@+id/cameraContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/info_box"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <!-- ① switch -->
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/cameraSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="@string/cam_switch"
+                    android:textSize="16sp" />
+
+                <!-- ② description + privacy + beta note -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingMultiplier="1.25"
+                    android:text="@string/cam_desc"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.6"
+                    android:lineSpacingMultiplier="1.25"
+                    android:paddingTop="8dp"
+                    android:text="@string/cam_privacy"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.6"
+                    android:lineSpacingMultiplier="1.25"
+                    android:paddingTop="8dp"
+                    android:text="@string/camera_beta_note"
+                    android:textSize="12sp" />
+
+                <!-- ③ status -->
+                <TextView
+                    style="@style/SectionLabel"
+                    android:text="@string/status_heading" />
+
+                <TextView
+                    android:id="@+id/cameraServeText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingMultiplier="1.2"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/cameraPermText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/cameraPermBtn"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/app_settings_btn" />
+
+                <TextView
+                    android:id="@+id/cameraDetailText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/inner_box"
+                    android:fontFamily="monospace"
+                    android:lineSpacingMultiplier="1.2"
+                    android:padding="12dp"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
+                <!-- ④ settings -->
+                <TextView
+                    style="@style/SectionLabel"
+                    android:text="@string/settings_heading" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.6"
+                    android:lineSpacingMultiplier="1.25"
+                    android:text="@string/cam_settings_note"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Self test (from Camera Bridge) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/info_box"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="6dp"
+                    android:text="@string/cam_test_title"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.6"
+                    android:lineSpacingMultiplier="1.25"
+                    android:text="@string/cam_test_desc"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/cameraTestOpenBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/cam_open" />
+
+                    <Button
+                        android:id="@+id/cameraTestShotBtn"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cam_shot" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/cameraPreviewImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="10dp"
+                    android:background="#000000"
+                    android:contentDescription="@string/cam_test_title"
+                    android:scaleType="fitCenter" />
+
+                <TextView
+                    android:id="@+id/cameraPreviewText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:alpha="0.6"
+                    android:fontFamily="monospace"
+                    android:text="—"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/cameraUnsupported"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.6"
+            android:lineSpacingMultiplier="1.25"
+            android:text="@string/cam_unsupported"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView style="@style/Footer" />
+    </LinearLayout>
+</ScrollView>

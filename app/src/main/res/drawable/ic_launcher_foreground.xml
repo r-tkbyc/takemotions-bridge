@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher glyph (v1.0.0, 2026-11-29): "TM ∩ E" drawn on a square grid — TM (left), a small
+     bridge (middle), E (right). Designed by TakeMotions on a square grid
+     (20 x 20 squares covering the visible 72dp of the 108dp canvas). Rows with squares:
+     .########......####.
+     ..#.#...#......#....
+     ..#.##.##.####.###..
+     ..#.#.#.#.#..#.#....
+     ..#.#...#......####.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF232323"
+        android:pathData="M21.6,46.8h28.8v3.6h-28.8zM72,46.8h14.4v3.6h-14.4zM25.2,50.4h3.6v3.6h-3.6zM32.4,50.4h3.6v3.6h-3.6zM46.8,50.4h3.6v3.6h-3.6zM72,50.4h3.6v3.6h-3.6zM25.2,54h3.6v3.6h-3.6zM32.4,54h7.2v3.6h-7.2zM43.2,54h7.2v3.6h-7.2zM54,54h14.4v3.6h-14.4zM72,54h10.8v3.6h-10.8zM25.2,57.6h3.6v3.6h-3.6zM32.4,57.6h3.6v3.6h-3.6zM39.6,57.6h3.6v3.6h-3.6zM46.8,57.6h3.6v3.6h-3.6zM54,57.6h3.6v3.6h-3.6zM64.8,57.6h3.6v3.6h-3.6zM72,57.6h3.6v3.6h-3.6zM25.2,61.2h3.6v3.6h-3.6zM32.4,61.2h3.6v3.6h-3.6zM46.8,61.2h3.6v3.6h-3.6zM72,61.2h14.4v3.6h-14.4z" />
+</vector>

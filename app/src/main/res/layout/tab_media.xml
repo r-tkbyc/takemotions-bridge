@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Media tab. Every feature card reads: switch → description (+ privacy) → status →
+  settings. Captions will get their own card below with its own, independent switch.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="28dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/info_box"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- ① switch -->
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/mediaSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="10dp"
+                android:text="@string/media_switch"
+                android:textSize="16sp" />
+
+            <!-- ② description + privacy -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.25"
+                android:text="@string/media_desc"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:lineSpacingMultiplier="1.25"
+                android:paddingTop="8dp"
+                android:text="@string/media_privacy"
+                android:textSize="12sp" />
+
+            <!-- ③ status -->
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/status_heading" />
+
+            <TextView
+                android:id="@+id/mediaServeText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.2"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/mediaAccessText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:text="@string/access_shared_note"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/mediaAccessBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/access_btn" />
+
+            <TextView
+                android:id="@+id/mediaBgText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.2"
+                android:paddingTop="10dp"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/mediaBgBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/bg_btn" />
+
+                <Button
+                    android:id="@+id/mediaAppSettingsBtn"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_settings_btn" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:lineSpacingMultiplier="1.25"
+                android:text="@string/bg_note_xiaomi"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp"
+                android:text="@string/now_playing_label"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/nowPlayingText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/inner_box"
+                android:lineSpacingMultiplier="1.2"
+                android:padding="12dp"
+                android:textSize="13sp" />
+
+            <!-- ④ settings -->
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/settings_heading" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:lineSpacingMultiplier="1.25"
+                android:text="@string/media_settings_note"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- ==== Captions ================================================= -->
+        <!-- Its own switch, independent of Media (as in Media Bridge). It means
+             "running now", not a remembered setting: Android grants capture one
+             session at a time, so turning it on always asks and a restart turns it
+             off. Hidden below Android 12 (captionUnsupported). -->
+        <LinearLayout
+            android:id="@+id/captionCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/info_box"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- ① switch -->
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/captionSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="10dp"
+                android:text="@string/cap_switch"
+                android:textSize="16sp" />
+
+            <!-- ② description + privacy -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.25"
+                android:text="@string/cap_desc"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:lineSpacingMultiplier="1.25"
+                android:paddingTop="8dp"
+                android:text="@string/cap_privacy"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:lineSpacingMultiplier="1.25"
+                android:paddingTop="8dp"
+                android:text="@string/cap_screen_note"
+                android:textSize="12sp" />
+
+            <!-- ③ status -->
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/status_heading" />
+
+            <TextView
+                android:id="@+id/captionStatusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.2"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/captionPreviewText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/inner_box"
+                android:lineSpacingMultiplier="1.2"
+                android:padding="12dp"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- ④ settings -->
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/settings_heading" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:lineSpacingMultiplier="1.25"
+                android:text="@string/cap_settings_note"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/captionUnsupported"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.6"
+            android:lineSpacingMultiplier="1.25"
+            android:paddingTop="18dp"
+            android:text="@string/cap_unsupported"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView style="@style/Footer" />
+    </LinearLayout>
+</ScrollView>

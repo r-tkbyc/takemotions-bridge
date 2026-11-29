@@ -1,0 +1,183 @@
+<resources>
+    <!-- Display name shown under the launcher icon. -->
+    <string name="app_name" translatable="false">TM Bridge</string>
+    <string name="intro">A helper for TakeMotions glasses apps. Everything it serves stays on this phone.</string>
+    <string name="lang_en" translatable="false">EN</string>
+    <string name="lang_ja" translatable="false">日本語</string>
+    <string name="footer" translatable="false">TakeMotions · @r_tkbyc</string>
+
+    <string name="tab_media">Media</string>
+    <string name="tab_camera">Camera</string>
+    <string name="tab_message">Message</string>
+
+    <string name="status_heading">Status</string>
+    <string name="settings_heading">Settings</string>
+
+    <!-- Port state, shared by every feature -->
+    <string name="serve_off">Off</string>
+    <string name="serve_starting">Starting…</string>
+    <string name="serve_on">Serving 127.0.0.1:%1$d</string>
+    <string name="serve_busy_old">Resting — port %1$d is in use by another app, most likely the old %2$s. Turn that one off; this starts by itself once the port is free.</string>
+    <string name="serve_busy">Resting — port %1$d is in use by another app. This starts by itself once the port is free.</string>
+    <string name="serve_error">Could not start: %1$s</string>
+
+    <!-- Shared permissions -->
+    <string name="access_granted">Notification access: allowed</string>
+    <string name="access_missing">Notification access: not allowed</string>
+    <string name="access_shared_note">One permission, shared by Media and Message.</string>
+    <string name="access_btn">Allow notification access</string>
+    <string name="bg_allowed">Background: no battery restrictions</string>
+    <string name="bg_restricted">Background: battery optimization is on — it may stop while the phone sleeps</string>
+    <string name="bg_btn">Allow background</string>
+    <string name="app_settings_btn">App settings</string>
+    <string name="bg_note_xiaomi">On Xiaomi phones, also open App settings, set Battery saver to No restrictions and turn on Autostart.</string>
+
+    <!-- Media -->
+    <string name="media_switch">Now playing &amp; controls</string>
+    <string name="media_desc">Gives the NowPlaying glasses app what\'s playing on this phone, and lets the ring control it — play / pause / next / previous / volume / seek.</string>
+    <string name="media_privacy">Android requires \"Notification access\" to see which app is playing. For this feature no notification is read, stored or sent. The info is served only to 127.0.0.1 (loopback) on this phone.</string>
+    <string name="now_playing_label">Now playing</string>
+    <string name="np_off">Off</string>
+    <string name="np_no_access">Allow notification access to see what\'s playing</string>
+    <string name="np_nothing">Nothing playing</string>
+    <string name="np_no_title">(no title)</string>
+    <string name="np_live">(live)</string>
+    <string name="np_state_playing">playing</string>
+    <string name="np_state_paused">paused</string>
+    <string name="np_state_buffering">loading</string>
+    <string name="np_state_stopped">stopped</string>
+    <string name="media_settings_note">Nothing to set here — playback is controlled from the glasses (ring).</string>
+    <!-- Captions -->
+    <string name="feature_captions">Captions</string>
+    <string name="cap_switch">Captions (English transcription)</string>
+    <string name="cap_desc">Turns English speech in whatever is playing into text for the NowPlaying glasses app (translation into Japanese is done by NowPlaying). Everything runs on this phone. Android asks permission each time — that permission is how it hands over the playback sound; no video is used and nothing is saved.</string>
+    <string name="cap_privacy">Captions ask for the microphone permission, but the microphone is never opened: Android routes captured playback sound through the same permission. The capture only lasts while captions are running, with the notification showing. The audio is transcribed on this phone, never written to a file, and the text is served only to 127.0.0.1.</string>
+    <string name="cap_screen_note">While captions run, Android may hide the text of your notifications, as it does during screen sharing.</string>
+    <string name="cap_off">Off — start something playing, then switch this on.</string>
+    <string name="cap_waiting">Waiting for permission…</string>
+    <string name="cap_perm_denied">Permission denied. Android needs it to hand over the playback sound — the microphone itself is never used.</string>
+    <string name="cap_declined">Capture permission declined — captions not started.</string>
+    <string name="cap_busy_old">Not started — port %1$d is in use by another app, most likely the old %2$s with its captions on. Turn those off, then switch this on again.</string>
+    <string name="cap_busy">Not started — port %1$d is in use by another app. Free it, then switch this on again.</string>
+    <string name="cap_running">Running %1$d:%2$02d   %3$d lines   level %4$d dB</string>
+    <string name="cap_serving_waiting">Serving 127.0.0.1:%1$d (the glasses app hasn\'t connected yet)</string>
+    <string name="cap_serving_read">Serving 127.0.0.1:%1$d (read %2$ds ago)</string>
+    <string name="cap_silent">⚠ No sound captured for %1$ds — is anything playing? (a few apps block capture; Spotify and YouTube allow it)</string>
+    <string name="cap_listening">Listening…</string>
+    <string name="cap_settings_note">Nothing to set here — English, live or Japanese is chosen in NowPlaying. Unlike Media, this switches itself off when the phone restarts: Android hands over the sound one session at a time.</string>
+    <string name="cap_unsupported">Captions need Android 12 or newer. Everything else works as usual on this phone.</string>
+    <string name="notif_stop_captions">Stop captions</string>
+
+    <!-- Camera -->
+    <string name="camera_beta_note">Camera is used by SelfieFinder, which is not publicly released — it is available as a beta only.</string>
+    <string name="cam_switch">Camera (rear camera for SelfieFinder)</string>
+    <string name="cam_desc">Keeps a small server running so the SelfieFinder glasses app can see the rear camera\'s preview and press the shutter from the ring. The camera opens only while the glasses app asks for it.</string>
+    <string name="cam_privacy">• The server listens on 127.0.0.1 only — nothing is reachable from outside this phone.\n• The camera is opened only when a glasses app asks, and closed when it leaves (also by itself after 15 seconds without a request).\n• Preview frames are small grey images kept in memory for the next request; they are never stored.\n• Photos are saved to DCIM/SelfieFinder on this phone. Nothing is uploaded anywhere.</string>
+    <string name="cam_perm_granted">Camera permission: allowed</string>
+    <string name="cam_perm_missing">Camera permission: not allowed — needed to open the rear camera</string>
+    <string name="cam_camera_state">camera   %1$s</string>
+    <string name="cam_state_closed">closed (opens when the glasses app asks)</string>
+    <string name="cam_state_opening">opening…</string>
+    <string name="cam_state_open">open</string>
+    <string name="cam_state_error">error</string>
+    <string name="cam_settings_note">Nothing to set here — aspect, size and quality are chosen in SelfieFinder. After the phone restarts, open this app once: Android only lets the camera be used by a service started while the app is open.</string>
+    <string name="cam_test_title">Self test (no glasses needed)</string>
+    <string name="cam_test_desc">Shows exactly what the glasses would get: the processed preview frame, at its real size. Take a photo to check it lands in DCIM/SelfieFinder.</string>
+    <string name="cam_open">Open camera</string>
+    <string name="cam_close">Close camera</string>
+    <string name="cam_shot">Take photo</string>
+    <string name="cam_saved">saved %1$s</string>
+    <string name="cam_capture_failed">capture failed: %1$s</string>
+    <string name="cam_unsupported">Camera needs Android 10 or newer. Everything else works as usual on this phone.</string>
+    <string name="notif_camera_open_app">%1$s: open the app to start</string>
+
+    <!-- Message (moved over from Message Bridge v0.1.7) -->
+    <string name="msg_switch">Messages (Gmail · LINE · Discord)</string>
+    <string name="msg_desc">Gives the My Message Hub glasses app your new messages: Gmail in full (read from Gmail itself, without marking anything read) and LINE / Discord (read from their notifications). Each source has its own switch under Settings — nothing is read until you turn it on.</string>
+    <string name="msg_privacy">• Gmail is opened read-only: nothing is marked read, moved, deleted or sent.\n• App passwords are encrypted with a key kept in this phone\'s keystore, and never leave the phone except to sign in to Gmail.\n• The newest 20 mails of each account are kept in this app\'s private storage so the list survives a restart. Attachments are never downloaded — only their names.\n• For Gmail, notification access is used as a doorbell: only the posting app\'s name is checked, never the notification\'s text.\n• Only while LINE or Discord is switched on, the text of that app\'s notifications is read, and its newest 30 messages are kept in this app\'s private storage for the glasses. Notifications of other apps are never read.\n• The server listens on 127.0.0.1 only and answers only to the key under Settings.</string>
+    <string name="msg_readout_off">Off — nothing is read.</string>
+    <string name="msg_gmail_off">Gmail: off</string>
+    <string name="msg_no_accounts">Gmail: no account yet — add one under Settings</string>
+    <string name="msg_checked_never">Gmail checked: not yet</string>
+    <string name="msg_checked">Gmail checked %1$s</string>
+    <string name="msg_held">Kept: %1$d mails · %2$d LINE / Discord messages</string>
+    <string name="msg_newest">  (newest mail %1$s)</string>
+    <string name="msg_glasses_never">Glasses app: not connected yet</string>
+    <string name="msg_glasses_last">Glasses app: last %1$s</string>
+    <string name="msg_refused">  · %1$d refused (wrong key)</string>
+    <string name="access_not_connected">Notification access: allowed, but not connected — turn it off and on again in Android\'s settings</string>
+    <string name="msg_access_note">One permission, shared by Media and Message. Gmail uses it to notice new mail at once (without it, mail is checked every 15 minutes); LINE and Discord can\'t be read without it.</string>
+    <string name="msg_child_note">Turn on Messages above first — these switches only work while it is on.</string>
+
+    <string name="gmail_switch">Gmail</string>
+    <string name="gmail_desc">Up to 3 accounts (Gmail or Google Workspace), each shown as its own row on the glasses. Only mail in the Primary tab that arrives after an account was added is picked up. Sign in with a Google app password, not your normal password: open myaccount.google.com/apppasswords (2-Step Verification must be on). Changing your Google password cancels every app password.</string>
+    <string name="gmail_form_first">Add an account</string>
+    <string name="gmail_form_another">Add another account</string>
+    <string name="gmail_form_full">%1$d accounts saved (the most). To change a password, enter the same address.</string>
+    <string name="gmail_email_hint">Gmail address</string>
+    <string name="gmail_password_hint">App password (16 letters)</string>
+    <string name="gmail_save_btn">Test and save</string>
+    <string name="gmail_account_hint">To change an app password, enter the same address with the new password.</string>
+    <string name="gmail_enter_address">Enter a Gmail address.</string>
+    <string name="gmail_too_many">Up to %1$d accounts. Remove one first.</string>
+    <string name="gmail_enter_password">Enter the app password.</string>
+    <string name="gmail_connecting">Connecting to Gmail (%1$s)…</string>
+    <string name="gmail_added">Added %1$s.</string>
+    <string name="gmail_updated">Updated %1$s.</string>
+    <string name="gmail_failed">✕ %1$s\n%2$s</string>
+    <string name="gmail_test_connected">✓ Connected — the inbox has %1$s mails.</string>
+    <string name="gmail_test_primary">Primary filter: %1$d of the newest %2$d are in Primary.</string>
+    <string name="gmail_test_newest_primary">Newest in Primary:</string>
+    <string name="gmail_test_newest_other">Newest outside Primary:</string>
+    <string name="gmail_test_none">(none)</string>
+    <string name="gmail_test_compare">Compare these with the Primary tab of the Gmail app.</string>
+    <string name="gmail_remove_title">Remove %1$s?</string>
+    <string name="gmail_remove_msg">Its app password and the mails kept for the glasses are removed from this phone. Gmail itself is not touched.</string>
+    <string name="gmail_remove_btn">Remove</string>
+    <string name="gmail_removed">Removed %1$s.</string>
+    <string name="cancel">Cancel</string>
+    <string name="acct_idle">waiting for the first check</string>
+    <string name="acct_checking">checking…</string>
+    <string name="acct_ok">ok · checked %1$s</string>
+    <string name="acct_error">error · %1$s</string>
+    <string name="gmail_check_btn">Check now</string>
+    <string name="gmail_test_desc">Test: normally only mail that arrives after setup reaches the glasses. To try the glasses app right away, load the 3 newest mails from the Primary tab of each account now.</string>
+    <string name="gmail_load_btn">Load newest 3</string>
+    <string name="gmail_clear_btn">Clear the list</string>
+    <string name="gmail_loading">Loading…</string>
+    <string name="gmail_loaded">Added %1$d. The list holds %2$d mails.</string>
+    <string name="gmail_cleared">The list is empty now.</string>
+    <string name="gmail_need_account">Add a Gmail account first.</string>
+
+    <string name="line_switch">LINE</string>
+    <string name="discord_switch">Discord</string>
+    <string name="chat_desc">LINE and Discord have no way for other apps to read your chats, so the messages are read out of their notifications (notification access is required). Only what a notification shows can be picked up: muted chats, and LINE with message previews turned off, give nothing.</string>
+    <string name="chat_off">Off</string>
+    <string name="chat_on">On</string>
+    <string name="chat_parent_off">On — but Messages is off, so nothing is read</string>
+    <string name="chat_resting">On — but Messages is resting (the old Message Bridge holds the port), so nothing is read</string>
+    <string name="chat_not_connected">On — but notification access is not connected, so nothing arrives (see Status)</string>
+    <string name="chat_kept">  · kept %1$d (%2$s)</string>
+    <string name="chat_last">last: %1$s</string>
+    <string name="chat_detail">%1$s chars · via %2$s · notification text %3$s / expanded %4$s</string>
+    <string name="chat_tray_btn">Read the tray now</string>
+    <string name="chat_clear_btn">Clear</string>
+    <string name="chat_tray_need_on">Turn on Messages and LINE or Discord first</string>
+    <string name="chat_tray_not_connected">Notification access is not connected</string>
+    <string name="chat_tray_new">%1$d new</string>
+
+    <string name="key_label">Key for My Message Hub</string>
+    <string name="key_desc">My Message Hub must show this key before it can read your messages — other apps on this phone can\'t. Copy it and paste it into My Message Hub\'s settings in the Even app (once). A key from the old Message Bridge does not work here.</string>
+    <string name="key_copy_btn">Copy</string>
+    <string name="key_new_btn">New key</string>
+    <string name="key_copied">Copied</string>
+    <string name="key_new_title">Make a new key?</string>
+    <string name="key_new_msg">My Message Hub stops working until you paste the new key into it.</string>
+    <string name="key_new_confirm">New key</string>
+
+    <!-- Notification -->
+    <string name="notif_channel">Bridge running</string>
+    <string name="notif_running">Running: %1$s</string>
+    <string name="notif_waiting">%1$s: waiting for port %2$d</string>
+    <string name="notif_idle">Starting…</string>
+</resources>

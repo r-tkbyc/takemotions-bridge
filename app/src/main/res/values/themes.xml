@@ -1,0 +1,30 @@
+<resources>
+    <!-- Light only, deliberately. The card backgrounds (info_box / inner_box) are fixed
+         light greys, so following the system into dark mode would put light text on a
+         light box. TakeMotions companion UIs are light-only across the board. -->
+    <style name="Base.Theme.TakeMotionsBridge" parent="Theme.Material3.Light.NoActionBar">
+    </style>
+
+    <style name="Theme.TakeMotionsBridge" parent="Base.Theme.TakeMotionsBridge" />
+
+    <!-- "Status" / "Settings" inside a feature card -->
+    <style name="SectionLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:alpha">0.6</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Bottom of every tab -->
+    <style name="Footer">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:alpha">0.5</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">28dp</item>
+        <item name="android:text">@string/footer</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

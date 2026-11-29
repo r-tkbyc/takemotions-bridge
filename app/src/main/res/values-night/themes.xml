@@ -1,0 +1,5 @@
+<resources>
+    <!-- Same light theme in dark mode on purpose — see values/themes.xml. -->
+    <style name="Base.Theme.TakeMotionsBridge" parent="Theme.Material3.Light.NoActionBar">
+    </style>
+</resources>
